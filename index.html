@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hvana-website</title>
+
+
+    <!--gezamenlijke css (stylesheet)-->
+    <link rel="stylesheet" href="https://yeboahk4.github.io/look-and-feel-styleguide/styleguide-hvana.css">
+    <!--mijn eigen css-->
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+
+  <body>
+    <header class="header">
+      <a href="index.html" class="logo">
+        <img src="https://res.cloudinary.com/hvana/images/f_auto,q_auto/v1734445051/hvana_blauw_logo-2025-new/hvana_blauw_logo-2025-new.svg?_i=AA" alt="HvanA logo blauw">
+      </a> 
+
+      <details class="search">
+        <summary class="search-icon">
+          <img src="assets/zoek-icoon-zwart.svg" alt="zoeken">
+        </summary>
+
+        <form>
+          <label for="site-search">Zoeken</label>
+          <input type="search" id="site-search" name="q" placeholder="Waar ben je naar op zoek?">
+        </form>
+      </details>
+
+      <details class="menu">
+        <summary class="menu-icon">
+          <span>Menu</span>
+          <img src="assets/menu-icon-zwart.svg" alt="menu"> 
+        </summary>
+
+        <nav class="nav-links">
+          <ul>
+            <li><a href="https://hvana.nl/#nieuws">Nieuws</a></li>
+            <li><a href="https://hvana.nl/#video">Video</a></li>
+            <li><a href="https://hvana.nl/#column">Columns</a></li>
+            <li><a href="https://hvana.nl/#opinie">Opinie</a></li>
+            <li><a href="https://hvana.nl/#podcast">Podcast</a></li>
+          </ul>
+        </nav>
+      </details>
+
+    
+    </header>
+
+    <main>
+      <section class="intro">
+        <img src="assets/banner.png" alt="Banner afbeelding van HvanA">
+
+        <div class="intro-text">
+          <h1>Blijf op de hoogte van wat er speelt.</h1>
+          <p>Ontdek het laatste nieuws, actuele ontwikkelingen en verhalen die ertoe doen.</p>
+        </div>    
+      </section>
+
+      <section class="latest-updates" id="news-filter">
+        
+        <div class="updates-header">
+          <h2>Laatste updates</h2>
+
+          <details class="category-filter">
+            <summary>
+              <img class="filter-icon" src="assets/filter-icoon.svg" alt="trechter icoon filter optie">
+              <span class="filter-label-desktop">Filter op categorie</span>
+              <span class="filter-label-mobile">Filter</span>
+              <img class="filter-arrow" src="assets/filter_pijl.svg" alt="filterpijl">
+            </summary>
+
+            <fieldset>
+              <legend>Filter op categorie</legend>
+
+              <label for="all">
+                <input type="radio" id="all" name="category" checked>
+              Alle categorieën
+              </label>
+
+              <label for="studenten">
+                <input type="radio" id="studenten" name="category">
+                Studenten
+              </label>
+
+              <label for="onderwijs">
+                <input type="radio" id="onderwijs" name="category">
+                Onderwijs
+              </label>
+
+              <label for="onderzoek">
+                <input type="radio" id="onderzoek" name="category">
+                Onderzoek
+              </label>
+
+              <label for="campus">
+                <input type="radio" id="campus" name="category">
+                Campus
+              </label>
+
+              <label for="maatschappij">
+                <input type="radio" id="maatschappij" name="category">
+                Maatschappij
+              </label>
+
+              <label for="technologie">
+                <input type="radio" id="technologie" name="category">
+                Technologie
+              </label>
+            </fieldset>
+          </details>
+        </div>
+
+        
+        <div class="news-cards">
+          <!--container voor alle nieuwskaartjes-->
+           <div id="page-1" class="news-page">
+          <article id="news-start" class="news-card-studenten">
+            <a href="https://hvana.nl/nieuws/niet-minder-maar-meer-eerstejaars-aan-hva">
+              <span class="news-category">Studenten</span>
+              <img class="news-image" src="assets/nieuwsbericht1-studenten.jpg" alt="studenten op de HvA">
+
+
+              <div class="news-content">
+                <h3>Niet minder, maar juist meer eerstejaars begonnen aan de HvA </h3>
+                <p class="news-date">
+                  <img src="assets/agenda_icon.svg" alt="">
+                  27 oktober 2026
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <article class="news-card-onderwijs">
+            <a href="https://hvana.nl/kijk/verplichte-aanwezigheid-goed-idee-of-betutteling">
+              <span class="news-category">Onderwijs</span>
+              <img class="news-image" src="assets/nieuwsbericht2-onderwijs.jpg" alt="verplichte aanwezigheid">
+
+              <div class="news-content">
+                <h3>Verplicht naar de les: goed idee of betutteling?</h3>
+                <p class="news-date">
+                  <img src="assets/agenda_icon.svg" alt="">
+                  23 november 2026
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <article class="news-card-onderzoek">
+            <a href="https://hvana.nl/nieuws/hva-onderzoekt-hoe-we-met-virtuele-mensen-kunnen-omgaan">
+              <span class="news-category">Onderzoek</span>
+              <img class="news-image" src="assets/nieuwsbericht3-onderzoek.jpg" alt="virtuele mensen">
+
+
+              <div class="news-content">
+                <h3>HvA onderzoekt hoe we met virtuele mensen kunnen omgaan</h3>
+                <p class="news-date">
+                  <img src="assets/agenda_icon.svg" alt="">
+                  16 oktober 2026
+                </p>
+              </div>
+            </a>
+          </article>
+              <div class="news-navigation">
+                <a href="#page-1">❮</a>
+                <span>1 / 2</span>
+                <a href="#page-2">❯</a>
+              </div>
+
+              </div>
+              
+              
+              <div id="page-2" class="news-page">
+          <article class="news-card-campus">
+            <a href="https://hvana.nl/nieuws/gevelnetten-wibauthuis-beschermen-oekraine">
+              <span class="news-category">Campus</span>
+              <img class="news-image" src="assets/nieuwsbericht4-campus.jpg" alt="Gevelnetten bij het Wibauthuis">
+          
+
+              <div class="news-content">
+                <h3>Gevelnetten Wibauthuis beschermen Oekraïense brandweerwagens tegen drones</h3>
+                <p class="news-date">
+                  <img src="assets/agenda_icon.svg" alt="">
+                  2 november 2026
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <article class="news-card-maatschappij">
+            <a href="https://hvana.nl/nieuws/als-het-ooit-van-oorlog-komt-ben-je-voorbereid">
+              <span class="news-category">Maatschappij</span>
+              <img class="news-image" src="assets/nieuwsbericht5-maatschappij.jpg" alt="militair in camouflagekleding">
+          
+
+      
+              <div class="news-content">
+                <h3>Als het ooit van oorlog komt, wees dan juist blij dat je bent voorbereid </h3>
+                <p class="news-date">
+                  <img src="assets/agenda_icon.svg" alt="">
+                  19 november 2026 
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <article id="news-end" class="news-card-technologie">
+            <a href="https://hvana.nl/nieuws/marleen-stikker-zwaait-af-bij-hva-afscheidsymposium">
+              <span class="news-category">Technologie</span>
+              <img class="news-image" src="assets/nieuwsbericht6-technologie.jpg" alt="afscheid Marleen stikker">
+
+              <div class="news-content">
+                <h3>Marleen Stikker zwaait af bij HvA: 'Dat big tech verschrikkelijk is, hoef ik niet meer uit te leggen'</h3>
+                <p class="news-date">
+                  <img src="assets/agenda_icon.svg" alt="">
+                  4 november 2026
+                </p>
+              </div>
+            </a>
+          </article> 
+          <div class="news-navigation">
+            <a href="#page-1">❮</a>
+            <span>2 / 2</span>
+            <a href="#page-2">❯</a>
+          </div>
+        </div>
+        </div>
+
+      
+      </section>
+
+    </main>
+
+
+  </body>
+</html>

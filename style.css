@@ -1,0 +1,734 @@
+body {
+  background-color: white
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  /*hierdoor komen het logo,zoek-icoon en menu op 1 horizontale lijn te staan*/
+  background-color: white;
+  gap: 2px;
+  /*ruimte tussen het zoekicoon en het menu*/
+  position: relative;
+  /*zorgt ervoor dat het zoekveld geposioneerd kan worden ten
+  opzichte van de header*/
+  z-index: 1;
+  /*bepaalt welk element boven op een ander elemetn wordt weergegeven*/
+  
+}
+
+.menu{
+  display: flex;
+  align-items: center;
+
+
+}
+
+.menu-icon{
+  list-style: none;
+  background-color: var(--podcast-primary-color);
+  padding: 0px;
+  /*geeft ruimte rondom het menu-icon*/
+  border-radius: 8px;
+  /*maakt de hoeken afgerond*/
+  display: inline-flex;
+  /*zorght ervoor dat het gele vlek niet onnodig de volledige beschikbare
+  breedte inneemt*/
+  align-items: center;
+  /*centreert het icoon*/
+  justify-content: center;
+  /*centreert het icoon horizontaal*/
+  gap: 8px;
+  /*ruimte tussen het woord 'menu' en het hamburgericoon*/
+  
+   span{
+    display: none;
+    /*verbergt het woord 'menu' standaard op mobiel*/
+    font-weight: bold;
+
+   }
+
+
+  img{
+    width: 32px;
+    height: 32px;
+    display: block;
+    /*voorkomt extra ruimte onder de afbeelding*/
+  }
+}
+
+.nav-links{
+
+}
+
+.search {
+  position: static;
+  display: flex;
+  align-items: center;
+  border: none;
+  /*verwijdert rand zoekbalk*/
+  background: none;
+  padding: 0;
+  /*verwijdert de binnenruimte*/
+  margin: 0;
+  /*verwijdert de buitenruimte*/
+  width: auto;
+  /*voorkomt dat het zoekgedeelte onnodig breed wordt*/
+
+  label{
+    display: none;
+  
+  }
+
+  form {
+    /*selecteert het formulier*/
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: auto;
+    right: 0;
+    width: 100%;
+    
+    input {
+      /*selecteert het invoerveld binnen het formulier*/
+      color: black;
+      font-family: inherit;
+      /*inherit neemt iets over, in dit geval typografie uit de styleguide*/
+      border: none;
+      /*verwijdert de rand rondom het invoerveld*/
+      border-bottom: 1px solid black;
+      outline: none;
+      /*verwijdert de focusrand wanneer je in het invoerveld klikt*/
+      background: white;
+      padding: 8px;
+      appearance: none;
+      /*verwijdert de standaard browseropmaak, zoals het standaard zoekicoontje*/
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+}
+
+ 
+.search-icon{
+  list-style: none;
+  /*verwijdert het standaard driehoekje van de summary*/
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0px;
+  /*haalt extra ruimte rondom het zoekicoon weg*/
+  background: none;
+  border: none;
+
+  img{
+    width: 40px;
+    /*bepaalt breedte*/
+    height: 40px;
+    /*bepaalt hoogte*/
+  }
+}
+
+.logo{
+  margin-right: auto;
+  /*hierdoor schuift het logo naar links en komen het zoekicoon en menu aan de 
+  rechtekant te staan*/
+
+  img{
+    width: 120px;
+  }
+}
+
+
+
+.intro{
+  position: relative;
+  margin-top: 25px;
+  }
+
+.intro::before {
+/*maakt een extra laag vor de inhoud van .intro*/
+  content: "";
+/*zorgt ervoor dat de extra laag daadwerkelijk wordt aangemaakt*/
+  position: absolute;
+/*plaatst de laag boven de bannerafbelding*/
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.75), transparent);
+/*geeft de laag een kleurverloop, overgang loopt van links naa rechts*/
+  z-index: 1;
+/*plaatst de donkere waas boven de afbeelding*/
+
+}
+
+
+.intro img {
+  width: 100%;
+  height: 100vw;
+  /*de hoogte schaalt mee met de breedte van het scherm*/
+  max-height: 520px;
+  object-fit: cover;
+  /*afbeelding vult het hele formaat zonder vervormd te worden*/
+  object-position: left center;
+  display: block;
+  /*voorkomt een klein wit randje onder de afbeelding*/
+  border-radius: 16px;
+}
+
+.intro-text{
+  position: absolute;
+  color: white;
+  top: 18%;
+  /*plaats de tekst 18% vanaf de bovenkant van de afbeelding*/
+  left: 0;
+  /*begint de tekst aan de linkerkant*/
+  width: fit-content;
+  /*het vlak past zich aan de inhoud aan*/
+  max-width: 100%;
+  padding: 16px 20px 16px 25px;
+  /*ruimte boven,rechts, onder en links*/
+  /*background-color: rgba(0,0,0,0.7);*/
+  /*geeft het vlak een zwarte achtergrond, de laatste waarde bepaalt transparantie*/
+  box-sizing: border-box;
+  /*zorgt ervoor dat de 16px binnen de 100% breedte vallen*/
+  z-index: 2;
+}
+
+.intro-text h1{
+  font-size: 50px;
+  line-height: 1.0;
+  /*zorgt ervoor dat de regels dichter bij elkaar staan*/
+  color: white;
+  /*letterkleur voor de titel*/
+  text-align: left;
+  /*lijnt de titel links uit*/
+  background: none;
+  margin-bottom: 20px;
+  /*maakt ruimte onder de titel*/
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+  
+}
+
+.intro-text p {
+  color: white;
+  /*letterkleur voor de introductie tekst*/
+  font-size: 20px;
+  line-height: 1.1;
+  margin-top: 0px;
+  /*maakt ruimte boven de introcutietekst*/
+  text-align: left;
+  /*lijnt de introductietekst links uit*/
+  text-shadow: 2px 2px 60px rgb(0,0,0, 1);
+}
+
+
+
+.test { 
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+}
+
+.latest-updates{
+
+}
+
+.updates-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.updates-header h2{
+  font-size: 40px;
+}
+
+.category-filter{
+  position: relative;
+}
+
+.category-filter fieldset{
+/*selecteert alleen de fieldset binnen het filtermenu*/
+  position: absolute;
+/*plaatst het menu los onder het filterknop*/
+  display: block;
+  top: 45px;
+  right: 0;
+/*lijnt het menu rechts uit met de filterknop*/
+  width: 200px;
+/*maakt het menu 200px breed*/
+  padding: 16px;
+  background-color: #F0EAFB;
+  border: 1PX SOLID #e5e5e5;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  z-index: 10;
+/*het filter menu komt voor andere elementen te staan bv: voor de nieuwsberichten*/
+}
+
+.category-filter fieldset label{
+/*selecteert alleen de labels binnen de fieldset van het filtermenu*/
+  display: block;
+/*zorgt ervoor dat elke categorie op een aparte regel komt te staan*/
+  margin-bottom: 15px;
+/*zorgt voor 10px ruimte onder elke categorie*/
+}
+
+.category-filter fieldset input{
+/*selecteert alleen de input (radiobuttons) binnen de fieldset van het filtermenu*/
+  margin-right: 6px;
+/*geeft 6px ruimte rechts van elk invoerveld (rondjes)*/
+}
+
+.category-filter legend{
+/*selecteert alleen de legend-titel binnen het filtermenu*/
+  display: none;
+/*zorgt ervoor dat de tekst in de legend niet zichtbaar is*/
+}
+
+
+.category-filter summary{
+/*selecteert alleen de summary (filterknop) binnen het filtermenu*/
+  display: flex;
+/*zet de tekst het pijltje naast elkaar*/
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+/*geeft ruimte binnen de knop 8px boven/onder en 14px links/rechts*/
+  background-color: #F0EAFB;
+  border-radius: 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.filter-arrow{
+  width: 14px;
+  height: 14px;
+
+}
+
+.news-card-studenten{
+
+}
+
+/*filteren van nieuwsberichten zonder JavaScript*/
+
+/*verberg alle nieuwsberichten wanneer een categorie is geselcteerd*/
+#news-filter:has(#studenten:checked) .news-card-onderwijs,
+#news-filter:has(#studenten:checked) .news-card-onderzoek,
+#news-filter:has(#studenten:checked) .news-card-campus,
+#news-filter:has(#studenten:checked) .news-card-maatschappij,
+#news-filter:has(#studenten:checked) .news-card-technologie {
+/*wanneer je studenten selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/
+  display: none;
+}
+
+#news-filter:has(#onderwijs:checked) .news-card-studenten,
+#news-filter:has(#onderwijs:checked) .news-card-onderzoek,
+#news-filter:has(#onderwijs:checked) .news-card-campus,
+#news-filter:has(#onderwijs:checked) .news-card-maatschappij,
+#news-filter:has(#onderwijs:checked) .news-card-technologie {
+/*wanneer je onderwijs selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/
+  display: none;
+}
+
+#news-filter:has(#onderzoek:checked) .news-card-studenten,
+#news-filter:has(#onderzoek:checked) .news-card-onderwijs,
+#news-filter:has(#onderzoek:checked) .news-card-campus,
+#news-filter:has(#onderzoek:checked) .news-card-maatschappij,
+#news-filter:has(#onderzoek:checked) .news-card-technologie {
+/*wanneer je onderzoek selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/ 
+  display: none;
+}
+
+#news-filter:has(#campus:checked) .news-card-studenten,
+#news-filter:has(#campus:checked) .news-card-onderwijs,
+#news-filter:has(#campus:checked) .news-card-onderzoek,
+#news-filter:has(#campus:checked) .news-card-maatschappij,
+#news-filter:has(#campus:checked) .news-card-technologie {
+/*wanneer je campus selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/
+  display: none;
+}
+
+#news-filter:has(#maatschappij:checked) .news-card-studenten,
+#news-filter:has(#maatschappij:checked) .news-card-onderwijs,
+#news-filter:has(#maatschappij:checked) .news-card-onderzoek,
+#news-filter:has(#maatschappij:checked) .news-card-campus,
+#news-filter:has(#maatschappij:checked) .news-card-technologie {
+/*wanneer je maatschappij selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/
+  display: none;
+}
+
+#news-filter:has(#technologie:checked) .news-card-studenten,
+#news-filter:has(#technologie:checked) .news-card-onderwijs,
+#news-filter:has(#technologie:checked) .news-card-onderzoek,
+#news-filter:has(#technologie:checked) .news-card-campus,
+#news-filter:has(#technologie:checked) .news-card-maatschappij {
+/*wanneer je technologie selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/
+  display: none;
+}
+
+
+.filter-label-desktop{
+  display: none;
+/*verbergt 'filter op categorie'*/
+}
+
+.filter-label-mobile{
+  display: inline;
+/*zorgt dat 'filter' zichtbaar blijft*/
+}
+
+.filter-icon {
+  width: 16px;
+  height: 16px;
+}
+
+
+.news-cards {
+  display: flex;
+  flex-direction: row;
+/*plaatst de nieuwskaartjes in een horizontale rij*/
+  gap: 1px;
+/*geeft ruimte tussen de nieuwskaartjes*/
+  overflow-x: auto;
+  /*maakt horizontaal scrollen mogelijk wanneer niet alle kaartjes passen */
+}
+
+.news-page {
+  display: contents;
+}
+
+.news-navigation {
+  display: none;
+}
+
+.news-cards article {
+  position: relative;
+  flex: 0 0 85%;
+/*geeft elk nieuwskaartje een breedte van 85% van de container*/
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+/*zorgt dat de afbeelding binnen de afgeronde hoeken blijft*/
+ /*box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);*/
+}
+
+.news-image {
+  display: block;
+/*zorgt ervoor dat de afbeelding als een apart blok wordt geplaatst*/
+  margin: 0 auto;
+/*centreert de afbeelding binnen het nieuwskaartje*/
+  width: 85%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+
+.news-content{
+  position: relative;
+/*maakt het mogelijk om het witte vlak over de afbeelding te plaatsen*/
+  width: 85%;
+  box-sizing: border-box;
+/*zorgt ervoor dat de padding binnen de ingestelde breedte blijft*/
+  background-color: white;
+  padding: 12px;
+/*geeft ruimte rondon de tekst binnen het niewskaartje*/
+  margin: -90px auto 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+}
+
+.news-category{
+  position: absolute;
+  top: 10px;
+  left: 10%;
+  background-color: var(--primary-color); 
+/*geeft het label een gele achtergrond*/
+  color: var(--secondary-color);
+/*makt de tekst zwart*/
+  padding: 6px 12px;
+/*geeft ruimte ronom de categorie naam*/
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: var(--secondary-font);
+  z-index: 2;
+}
+
+.news-cards a {
+  text-decoration: none;
+  
+}
+
+.news-cards h3{
+  color: var(--h2-textcolor);
+  font-family: var(--primary-font);
+}
+
+.news-cards p {
+  font-family: var(--secondary-font);
+  font-size: var(--font-size-small);
+  color: var(--h2-textcolor);
+}
+
+.news-date img{
+  width: 17px;
+  height: 17px;
+}
+
+.news-meta{
+/*deze staat voor de informatie van de nieuwskaart*/
+
+
+}
+
+.news-card-onderzoek{
+
+
+}
+
+.news-img{
+
+}
+
+.news-content{
+
+
+}
+
+.news-meta{
+
+
+}
+
+.news-card-campus{
+
+
+}
+
+.news-image{
+
+
+}
+
+.news-content{
+
+
+}
+
+.news-meta{
+
+
+}
+
+.news-card-maatschappij{
+
+
+}
+
+.news-image{
+
+
+}
+
+.news-content{
+
+}
+
+.news-meta{
+
+
+}
+
+.news-card-technologie{
+
+
+}
+
+.news-image{
+
+}
+
+/* .news-content{
+
+
+} */
+
+.news-meta{
+
+
+}
+
+
+
+/*je heoft niet elke keer dezelde classes te gebruiken alz e allemaal toch dezelfde styling krijgen,
+stel je gebruikt dus die div en die hebben allemaal dezelfde styling dan kun je dat 1 keer benoemen,
+maar stel dat je dan later weer een div ergens voor gebruikt, die moet je dan wel weel een class geven
+omdat je daar waarscijnlijl een andere styling zal gebruiken*/
+
+
+/*grotere schermen-desktop*/
+@media (min-width: 1024px) {
+  .search {
+    form{
+      width: 300px;
+      /*maakt het zoekformulier 300 pixels breed*/
+      top: 100%;
+      /*bepaalt afstand vanaf de bovenkant*/
+      left: auto;
+       /*schakelt de eerdere posiotnering vanaf LINKS uit*/
+      right: 0;
+       /*plaatst het zoekformulier aan de rechterkant van de header*/
+    }
+    
+  }
+  .menu-icon span{
+      display: inline;
+    /*hierdoor verschijnt 'menu' alleen op tablet en desktop*/
+      font-size: 12px;
+    /*maakt het woord 'menu' kleiner op grotere schermen*/
+  }
+
+  .menu-icon{
+    padding: 4px 8px;
+    /*4px staat voor ruimte boven en onder, 8px staat voor links en recht*/
+  }
+
+  .intro-text{
+    top: 30%;
+    /*plaatst de tekst op dezelfde hoogte als mobiel*/
+    padding-left: 48px;
+    /*geeft de tekst meer ruimte vanaf de linkerkant*/
+  }
+
+  .intro-text h1 {
+    font-size: 64px;
+  }
+
+  .intro-text p{
+    font-size: 22px;
+  }
+
+.filter-label-desktop{
+  display: inline;
+/*toont 'filter op categorie' pp grotere schermen*/
+}
+
+.filter-label-mobile{
+  display: none;
+/*verbergt 'filter' op grotere schermen*/
+}
+
+.news-cards {
+  display: flex;
+/*zet de nieuwskaartjes naast elkaar*/
+  gap: 12px;
+  overflow-x: auto;
+/*maakt horitzontaal scrollen mogelijk*/
+  scroll-behavior: smooth;
+/*laat horizontal scrollen soepel verlopen*/
+}
+
+.news-page{
+  display: flex;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+/*zorgt ervoor dat de kaartjes binnen de pagina kunnen afbreken naar een nieuw regel*/
+  gap: 12px;
+}
+
+.news-cards article {
+  flex: 0 0 31%;
+/*zorgt ervoor dat ongeveer drie kaartjes tegelijk zichtbaar zijn*/
+}
+
+.news-navigation {
+  display: flex;
+  flex: 0 0 100%;
+  justify-content: flex-end;
+/* Plaatst de navigatie helemaal rechts. */
+  align-items: center;
+  gap: 16px;
+/* geeft ruimte tussen de pijltjes en het paginanummer. */
+  margin-top: 20px;
+/* geeft ruimte tussen de nieuwskaartjes en de navigatie. */
+}
+}
+
+.news-navigation a {
+  text-decoration: none;
+/*verwijder de standaard onderstreping van de links*/
+  color: black;
+}
+
+.news-content {
+  padding: 12px;
+}
+
+
+
+
+/*tablet*/
+@media (min-width: 768px) and (max-width: 1023px) {
+ /* het is scherm moet minimaal 768px breed zijn en mag maximaal 1023px breed zijn*/
+ .search{
+    form{
+      width: 250px;
+/*zoekbalk krijgt een vaste breedte van 250 pixels*/
+      left: auto;
+      right: 0;
+    }
+  }
+
+  .menu-icon span {
+    display: inline;
+    font-size: 12px;
+  }
+
+  .menu-icon{
+    padding: 4px 8px;
+  }
+
+  .intro-text{
+    top: 30%;
+  /*plaatst de tekst op dezelfde hoogte als mobiel*/
+    padding-left: 40px;
+  /*geeft de tekst meer ruimte vanaf de linkerkant*/
+  }
+
+  .intro-text h1{
+    font-size: 55px;
+  }
+
+  .intro-text p{
+    font-size: 22px;
+    max-width: 450px;
+  /*zorgt ervoor dat de tekst eerder op een nieuwe regel begint*/
+    line-height: 1.2;
+  /*geeft wat meer ruimte tussen de regels*/
+
+  }
+
+  .filter-label-desktop{
+    display: inline;
+  }
+
+  .filter-label-mobile{
+    display: none;
+  }
+
+
+
+}
+
+
