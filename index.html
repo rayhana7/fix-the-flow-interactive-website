@@ -21,22 +21,30 @@
 
       <details class="search">
         <summary class="search-icon">
-          <img src="assets/zoek-icoon-zwart.svg" alt="zoeken">
+          <span class="visually-hidden">Zoeken</span>
+          <img src="assets/zoek-icoon-zwart.svg" alt="">
         </summary>
 
         <form>
-          <label for="site-search">Zoeken</label>
+          <label class="visually-hidden" for="site-search">Waar ben je naar op zoek?</label>
           <input type="search" id="site-search" name="q" placeholder="Waar ben je naar op zoek?">
         </form>
       </details>
 
-      <details class="menu">
-        <summary class="menu-icon">
-          <span>Menu</span>
-          <img src="assets/menu-icon-zwart.svg" alt="menu"> 
-        </summary>
+    
+
+      <div class="menu">
+      <button class="menu-icon" type="button">
+        <span class="menu-label visually-hidden">Menu</span>
+        <img src="assets/menu-icon-zwart.svg" alt="">
+      </button>
+      
 
         <nav class="nav-links">
+          <button class="close-menu" type="button">
+            <img src="assets/sluit-icoon-zwart.svg" alt="">
+          </button>
+          
           <ul>
             <li><a href="https://hvana.nl/#nieuws">Nieuws</a></li>
             <li><a href="https://hvana.nl/#video">Video</a></li>
@@ -45,7 +53,8 @@
             <li><a href="https://hvana.nl/#podcast">Podcast</a></li>
           </ul>
         </nav>
-      </details>
+      </div>
+     
 
     
     </header>

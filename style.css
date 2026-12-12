@@ -20,7 +20,6 @@ body {
 .menu{
   display: flex;
   align-items: center;
-
 }
 
 .menu-icon{
@@ -39,15 +38,15 @@ body {
   /*centreert het icoon horizontaal*/
   gap: 8px;
   /*ruimte tussen het woord 'menu' en het hamburgericoon*/
+  &:hover {
+    background-color:#F0EAFB
+  }
   
-   span{
-    display: none;
-    /*verbergt het woord 'menu' standaard op mobiel*/
-    font-weight: bold;
+    .menu-label{ 
+      font-weight: bold;
 
-   }
-
-
+    }
+   
   img{
     width: 32px;
     height: 32px;
@@ -57,7 +56,33 @@ body {
 }
 
 .nav-links{
+  background-color: aqua;
+  position: fixed;
+  /*haalt het menu uit de normale plek in de pagina*/
+  top: 0;
+  /*plaatst het menu helemaal bovenaan*/
+  right: -50%;
+  /*plaatst het menu tegen de rechtekrant*/
+  width: 50%;
+  /*laat het menu de volledige schermbreedte innemen*/
+  height: 100vh;
+  transition: right 0.4s ease;
+  font-size: 16px;
 
+  a{ 
+    color: black;
+    text-decoration: none;
+  }
+
+  &.open{
+    right: 0;
+  }
+}
+
+.close-menu{
+  position: absolute;
+  top: 16px;
+  right: 16px;
 }
 
 .search {
@@ -74,10 +99,6 @@ body {
   width: auto;
   /*voorkomt dat het zoekgedeelte onnodig breed wordt*/
 
-  label{
-    display: none;
-  
-  }
 
   form {
     /*selecteert het formulier*/
@@ -127,6 +148,26 @@ body {
     height: 40px;
     /*bepaalt hoogte*/
   }
+  &:hover {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    background-color: #F0EAFB;
+    border-radius: 8px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  /*alles wat buiten het opgegeven vakje valt, wordt verborgen*/
+  clip: rect(0, 0, 0, 0);
+  /*zichtbare gedeelte van de tekstk wordt weggeknipt*/
+  white-space: nowrap;
+  /*tekst blijft op 1 regel staan*/
+
 }
 
 .logo{
@@ -590,11 +631,23 @@ omdat je daar waarscijnlijl een andere styling zal gebruiken*/
     }
     
   }
-  .menu-icon span{
-      display: inline;
-    /*hierdoor verschijnt 'menu' alleen op tablet en desktop*/
-      font-size: 12px;
-    /*maakt het woord 'menu' kleiner op grotere schermen*/
+  .menu-icon {
+    .menu-label {
+      position: static;
+      /*Zet de tekst terug op zijn normale plek in het element. Hij wordt niet meer speciaal gepositioneerd*/
+      width: auto;
+      /*Laat de breedte zich automatisch aanpassen aan de tekst.*/
+      height: auto;
+      padding: 0;
+      margin: 0;
+      /*Haalt de buitenruimte rondom de tekst weg*/
+      overflow: visible;
+      /*Zorgt ervoor dat de inhoud zichtbaar blijft en niet wordt afgesneden.*/
+      clip: auto;
+      /*Haalt het afknippen van de tekst weg*/
+      white-space: normal;
+      /*Zorgt ervoor dat de tekst op de normale manier wordt weergegeven en niet geforceerd op één regel blijft staan*/
+    }
   }
 
   .menu-icon{
@@ -688,9 +741,20 @@ omdat je daar waarscijnlijl een andere styling zal gebruiken*/
     }
   }
 
-  .menu-icon span {
-    display: inline;
-    font-size: 12px;
+  .menu-icon {
+  /*Hiermee selecteer je het element met de class 'menu-icon'. Dit is jouw hamburger-menu.*/
+    .menu-label{ 
+  /*Hiermee selecteer je het element met de class 'menu-label', maar alleen als het binnen .menu-icon staat.*/
+       position: static;
+       width: auto;
+       height: auto;
+       padding: 0;
+       margin: 0;
+       overflow: visible;
+       clip: auto;
+       white-space: normal;
+       font-size: 12px;
+    }
   }
 
   .menu-icon{
