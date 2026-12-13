@@ -684,10 +684,8 @@ omdat je daar waarscijnlijl een andere styling zal gebruiken*/
   display: flex;
 /*zet de nieuwskaartjes naast elkaar*/
   gap: 12px;
-  overflow-x: auto;
-/*maakt horitzontaal scrollen mogelijk*/
-  scroll-behavior: smooth;
-/*laat horizontal scrollen soepel verlopen*/
+  overflow-x: hidden;
+/*voorkomt horizontaal scrollen op desktop*/
 }
 
 .news-page{
