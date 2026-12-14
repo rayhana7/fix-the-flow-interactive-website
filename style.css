@@ -56,7 +56,7 @@ body {
 }
 
 .nav-links{
-  background-color: aqua;
+  background-color: rgb(88, 92, 99);
   position: fixed;
   /*haalt het menu uit de normale plek in de pagina*/
   top: 0;

@@ -22,9 +22,18 @@
 //De menuknop, het navigatiemenu en de sluitknop selecteren
 //met JavaScript.
 
+let showMoreButton = document.querySelector('.menu-icon');
+let navMenu = document.querySelector('.nav-links');
+let closeMenu = document.querySelector('.close-menu');
+
+
+
 //Stap 2: EVENT KOPPELEN
 // Een click-event toevoegen aan de menuknop en sluitknop.
 //Hierdoor kan JavaScript reageren wanneer de bezoeker erop klikt.
+
+showMoreButton.addEventListener('click', openMenu);
+closeMenu.addEventListener('click', closeNavigation);
 
 //Stap 3: FEEDBACK TONEN MET EEN CSS CLASS 
 //Bij een klik op de menu-knop een CSS-class toevoegen
@@ -32,6 +41,14 @@
 //Bij een klik op de sluitknop deze class weer verwijderen, zodat
 //het menu terugschuift naar rechts. 
 
+
+function openMenu() {
+    navMenu.classList.add('open');
+}
+
+function closeNavigation(){
+    navMenu.classList.remove('open');
+}
 //Resultaat: 
 //Het navigatiemenu opent en sluit met een vloeiende schuifbeweging.
 //De bezoeker kan het menu makkelijker openen en weer sluiten. 
