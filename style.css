@@ -1,5 +1,5 @@
 body {
-  background-color: white
+  background-color: white;
 }
 
 .header {
@@ -12,12 +12,13 @@ body {
   position: relative;
   /*zorgt ervoor dat het zoekveld geposioneerd kan worden ten
   opzichte van de header*/
-  z-index: 1;
+  z-index: 2;
   /*bepaalt welk element boven op een ander elemetn wordt weergegeven*/
   
 }
 
 .menu{
+  position: relative;
   display: flex;
   align-items: center;
 }
@@ -56,33 +57,71 @@ body {
 }
 
 .nav-links{
-  background-color: rgb(88, 92, 99);
-  position: fixed;
+  background-color: #F0EAFB;
+  position: absolute;
   /*haalt het menu uit de normale plek in de pagina*/
   top: 0;
-  /*plaatst het menu helemaal bovenaan*/
-  right: -50%;
-  /*plaatst het menu tegen de rechtekrant*/
-  width: 50%;
-  /*laat het menu de volledige schermbreedte innemen*/
-  height: 100vh;
+  /*plaatst het menu bovenaan de .menu-container*/
+  right: -50vw;
+  /*plaatst het menu buiten beeld aan de rechterkant*/
+  width: 30vw;
+  /*geeft het menu een breedte van 35% van de schermbreedte*/
+  height: auto;
+  /*laat de hoogte van het menu afhangen van de inhoud*/
   transition: right 0.4s ease;
+  font-family: var(--secondary-font);
   font-size: 16px;
+  padding-top: 50px;
+  /*geeft de inhoud bovenaan 30 pixels ruimte*/
+  padding-bottom: 30px;
+  
+
 
   a{ 
     color: black;
     text-decoration: none;
+
+    &:hover {
+      color:blue;
+      text-decoration: underline;
+    }
   }
 
   &.open{
     right: 0;
+    /*schuift het menu in beeld wanneer de class open wordt toegevoegd in JS*/
+  }
+
+  ul{
+    list-style: none;
+    padding-left: 15px;
+    margin-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 }
 
+
+
 .close-menu{
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 12px;
+  right: 12px;
+  background-color: var(--podcast-primary-color);
+  border: none;
+  padding: 0;
+  border-radius: 8px;
+
+  img{
+    width: 32px;
+    height: 32px;
+    display: block;
+  }
+
+  &:hover{
+    background-color: #87858b;
+  }
 }
 
 .search {
@@ -129,7 +168,12 @@ body {
   }
 }
 
- 
+body:has(.nav-links.open) main {
+  filter: blur(5px);
+  /* Wanneer het menu geopend is, maakt deze code de header en de inhoud van 
+     de homepage wazig met een vervaging van 4 pixels. */
+}
+
 .search-icon{
   list-style: none;
   /*verwijdert het standaard driehoekje van de summary*/
@@ -445,10 +489,11 @@ body {
 
 .news-page {
   display: contents;
+  
 }
 
 .news-navigation {
-  display: none;
+  display: flex;
 }
 
 .news-cards article {
@@ -524,89 +569,6 @@ body {
 .news-date img{
   width: 17px;
   height: 17px;
-}
-
-.news-meta{
-/*deze staat voor de informatie van de nieuwskaart*/
-
-
-}
-
-.news-card-onderzoek{
-
-
-}
-
-.news-img{
-
-}
-
-.news-content{
-
-
-}
-
-.news-meta{
-
-
-}
-
-.news-card-campus{
-
-
-}
-
-.news-image{
-
-
-}
-
-.news-content{
-
-
-}
-
-.news-meta{
-
-
-}
-
-.news-card-maatschappij{
-
-
-}
-
-.news-image{
-
-
-}
-
-.news-content{
-
-}
-
-.news-meta{
-
-
-}
-
-.news-card-technologie{
-
-
-}
-
-.news-image{
-
-}
-
-/* .news-content{
-
-
-} */
-
-.news-meta{
-
-
 }
 
 
@@ -786,7 +748,6 @@ omdat je daar waarscijnlijl een andere styling zal gebruiken*/
   .filter-label-mobile{
     display: none;
   }
-
 
 
 }
